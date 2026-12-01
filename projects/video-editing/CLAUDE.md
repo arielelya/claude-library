@@ -67,3 +67,8 @@
 | Simple Icons | לוגואים של חברות (Microsoft הוסר משם – מציירים 4 ריבועים) |
 
 ה-FFmpeg המותקן **לא כולל** `drawtext`/`libass`, ולכן טקסט מצויר ב-Swift ומונח על הווידאו.
+
+## מיפוי סקילים ואיפה הם שמורים
+- הסקילים של התיקייה הזאת נמצאים ב-`.claude/skills/` כאן: `reel-edit` (העריכה עצמה), וחבילת HyperFrames (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `remotion-to-hyperframes`, `figma`, `slideshow`, `reverse-any-video`, `style-sampling`).
+- בכל מחשב אחר, או כשהמחשב הזה לא זמין: עותק לקריאה בלבד ב-GitHub, במאגר `arielelya/claude-library`, בתיקייה `projects/video-editing/`. אילו חשבונות שייכים לאיזה שירות: `reference/accounts.md` שם.
+- המחשב הזה הוא מקור האמת. אחרי שינוי בסקיל או בקובץ הזה, מעתיקים את אותו שינוי לריפו.
