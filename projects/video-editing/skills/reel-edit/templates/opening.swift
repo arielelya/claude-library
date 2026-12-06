@@ -123,11 +123,13 @@ for n in 0..<nFrames {
     ]
     for (a, b, p) in strokes where p > 0 {
         let end = CGPoint(x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p)
+        // same look as the text: no black outline, a soft dark shadow underneath
+        ctx.saveGState()
         ctx.setLineCap(.round)
-        ctx.setStrokeColor(CGColor(gray: 0, alpha: 1)); ctx.setLineWidth(num(xP, "width") + 12)
-        ctx.move(to: a); ctx.addLine(to: end); ctx.strokePath()
+        ctx.setShadow(offset: CGSize(width: 0, height: -4), blur: 18, color: CGColor(gray: 0, alpha: 0.6))
         ctx.setStrokeColor(CGColor(red: red[0], green: red[1], blue: red[2], alpha: 1)); ctx.setLineWidth(num(xP, "width"))
         ctx.move(to: a); ctx.addLine(to: end); ctx.strokePath()
+        ctx.restoreGState()
     }
 
     // bottom line, same look as the subtitles

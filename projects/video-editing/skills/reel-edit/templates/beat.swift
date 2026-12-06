@@ -23,7 +23,7 @@ func rgb(_ hex: UInt32, _ a: CGFloat = 1) -> CGColor {
     CGColor(red: CGFloat((hex >> 16) & 0xff) / 255, green: CGFloat((hex >> 8) & 0xff) / 255, blue: CGFloat(hex & 0xff) / 255, alpha: a)
 }
 // Brand colours are sRGB; the video is HLG / BT.2020. Convert so the colour *displays* as the hex value:
-// sRGB -> linear BT.709 -> BT.2020 primaries -> scale SDR white to HLG reference white (75% signal) -> HLG OETF.
+// sRGB -> linear BT.709 -> BT.2020 primaries -> scale SDR white to HLG peak, like the white text -> HLG OETF.
 func hlgColor(_ hex: UInt32, _ alpha: CGFloat = 1) -> CGColor {
     func lin(_ v: Double) -> Double { v <= 0.04045 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4) }
     let r = lin(Double((hex >> 16) & 0xff) / 255), g = lin(Double((hex >> 8) & 0xff) / 255), b = lin(Double(hex & 0xff) / 255)
@@ -31,15 +31,11 @@ func hlgColor(_ hex: UInt32, _ alpha: CGFloat = 1) -> CGColor {
     let G = 0.0691 * r + 0.9195 * g + 0.0114 * b
     let B = 0.0164 * r + 0.0880 * g + 0.8956 * b
     func oetf(_ x: Double) -> CGFloat {
-        let e = max(0, x * 0.2650)
+        let e = max(0, x * 1.0)   // brand colour at the same brightness level as the white text (chosen by eye)
         let a = 0.17883277, bb = 0.28466892, c = 0.55991073
         return CGFloat(e <= 1.0 / 12 ? (3 * e).squareRoot() : a * log(12 * e - bb) + c)
     }
-    // the exact HDR conversion reads too dark in some players; blend halfway toward the plain sRGB value
-    // so the brand colour glows a bit more while keeping its hue
-    let w: CGFloat = 0.5
-    let sr = CGFloat((hex >> 16) & 0xff) / 255, sg = CGFloat((hex >> 8) & 0xff) / 255, sb = CGFloat(hex & 0xff) / 255
-    return CGColor(red: oetf(R) * (1 - w) + sr * w, green: oetf(G) * (1 - w) + sg * w, blue: oetf(B) * (1 - w) + sb * w, alpha: alpha)
+    return CGColor(red: oetf(R), green: oetf(G), blue: oetf(B), alpha: alpha)
 }
 
 let NAVY = hlgColor(0x0E354F), ORANGE = hlgColor(0xF37021), WHITE = rgb(0xFFFFFF)

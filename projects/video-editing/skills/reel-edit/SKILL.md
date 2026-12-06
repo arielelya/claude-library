@@ -20,7 +20,7 @@ Talk to her in Hebrew, simply. Every step writes a new file; the original is nev
 - **Tools present?** `ffmpeg`, `whisper-cli`, `~/.cache/whisper.cpp/ggml-large-v3.bin` (+ `-turbo` for quick passes),
   `swiftc`, `~/.cache/fonts/heebo/Heebo-wght.ttf`. If a model or the font is missing, ask before downloading
   (say what, from where, how big).
-- Work files go in the scratchpad; deliverables go in the video's own folder (e.g. `NVIDIA01/`).
+- Work files go in the scratchpad; deliverables go in the video's own folder under `reels/`, named `YY.MM.DD_<topic>` (e.g. `reels/26.11.30_NVIDIA01/`).
 
 ## Step 1 - pick the best takes and cut (`clean.mp4`)
 
@@ -61,7 +61,27 @@ Her request usually looks like: *"בתיקייה יש סרטון בשם raw.mp4.
    no outline, orange `#F37021` highlights, centre at 72% height).
 5. Check frames at several moments: text matches speech, no single word alone, no word appears before it is said.
 
-## Step 3+ - only when she asks
+## Step 3 - key-moment pop-ups (הדגשות)
+
+When she asks for highlights / הדגשות (her standard wording: *"תעבור על מה שנאמר ותבחר 2 עד 4 רגעים חשובים:
+מספר, מילה או רעיון מרכזי. בכל רגע כזה תקפיץ על המסך את המילה או המספר בדיוק כשהם נאמרים. הגרפיקות לא
+מסתירות את הכתוביות ואת הפנים"*):
+
+1. Read the corrected transcript and pick **2-4** moments that carry the message: a number ("פי 2", "30%"),
+   a key word, or the central idea. Fewer, stronger moments beat many; say in one line why each was picked.
+2. Time each pop-up to the word's measured start in `aligned.json` (from build_subs) - it lands as the word is said.
+3. Place it where it hides neither the subtitles (bottom band, ~72% height) nor the face: usually the top band
+   above the head, or the side away from the face. Check the framing of that exact moment before placing.
+4. Style: same design as everything else - Heebo 900, white or Shilman orange (HDR-converted), soft dark shadow,
+   no black outline; a quick pop (scale up and settle, ~0.3 s), a short hold, a quick exit. `templates/slam.swift`
+   (headline-slam timings) and `templates/beat.swift` (small card) are good starting points.
+5. Don't double the text: if the pop-up shows the same words as the subtitle at that moment, it is fine to keep
+   both only when the pop-up is a single word or number; otherwise blank that subtitle group.
+6. Preview a frame at each moment (pop-up visible, subtitles and face clear) before the full render.
+
+## Step 4+ - only when she asks
+
+All graphics share one look: **no black outlines anywhere** (text, headlines, the red X), only a soft dark shadow.
 
 Build these one at a time, preview key frames, then render everything in **one** pass from the source so the
 picture is encoded once. Working examples from the first reel are in `templates/` - adapt them, do not start over:
@@ -90,3 +110,12 @@ Things that went wrong before and how they were solved:
 - Name outputs by version (`…_v2.mp4`) while iterating; she renames the final one into the video's folder.
 - Report briefly in Hebrew: what changed, what was checked, what was not (she watches on her phone).
 - Offer to move superseded versions to the Trash only after she approves the final.
+- **Deliver the approved reel** (only after she says it is final): move it to
+  `/Users/avishagelya/Desktop/shilman finance/Branding/Marketing Team Shilman Finance/Finished Content/`,
+  into the folder of the week it is posted. Week folders are named by the Sunday that starts the week
+  (`2026-12-06/`); inside, each piece has its own folder named `reel-<topic>-<day>-<d-m>` (e.g. `reel-budget-mon-7-12/`),
+  usually already created by the marketing team with the script and caption in it.
+  Find the matching folder by topic and posting date (the script file in the video folder, e.g.
+  `reel-budget-script-and-caption.txt`, names the day); name the video `<topic>_reel.mp4` (like `nvidia_reel.mp4`).
+  If no matching folder exists, create it with the same naming, and say so. If the match is unclear, ask before moving.
+  Never overwrite a file already there; tell her the final path.

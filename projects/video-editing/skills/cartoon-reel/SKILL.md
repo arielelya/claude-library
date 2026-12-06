@@ -6,7 +6,7 @@ description: Make and edit Shilman Finance animated explainer reels (9:16, graph
 # Cartoon reel (animated explainer, no person on camera)
 
 First reel built this way: `shilman_cash_cushion` (Dec 2026, "למה עכשיו בונים כרית מזומן"). Its source is in
-`Cartoon/shilman_cash_cushion/source/` - copy it as a starting point instead of building from zero.
+`Cartoon/26.12.06_all_down/source/` - copy it as a starting point instead of building from zero.
 Talking-head videos are a different skill (`reel-edit`). Brand, tone and compliance: `Video Editing/CLAUDE.md` and the Shilman brand skill.
 Talk to her in Hebrew, simply. Never change or delete her originals; every step writes a new file.
 
@@ -60,7 +60,7 @@ Normal speed unless she asks. v16 was 1.1x, v17 1.21x (video `setpts=PTS/1.1,fps
 - Used so far: HeyGen bgm_003, upbeat lo-fi hip hop (`shilman_cash_cushion`, Dec 2026). Add new ones to the list in CLAUDE.md once she agrees.
 
 ## Delivery
-- Name files `<topic>_reel_vN.mp4`, keep only the latest version in the outputs, one folder per video under `Video Editing/Cartoon/`.
+- Name files `<topic>_reel_vN.mp4`, keep only the latest version in the outputs, one folder per video under `Video Editing/Cartoon/`, named `YY.MM.DD_<topic>` (creation date). The skill itself lives in `Video Editing/cartoon-reel/`, not inside the reel folders.
 - Folder contents: final video, `narration_final.txt`, `instagram_caption.txt` (right-aligned with RLM, disclaimer included), and `source/`.
 - Caption: hook line, 2-3 short lines, opinion line framed as opinion, disclaimer, 6-8 hashtags (Hebrew + English).
 - Copy to the "תוכן מוכן" week folder only after approval.
